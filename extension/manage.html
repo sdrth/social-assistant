@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Social - Settings</title>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 24px;
+            color: #1d1d1f;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+        .header p {
+            color: #6e6e73;
+            font-size: 14px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+        .card h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1d1d1f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-icon {
+            width: 24px;
+            height: 24px;
+            opacity: 0.7;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d2d2d7;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.1);
+        }
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .form-group small {
+            display: block;
+            margin-top: 6px;
+            font-size: 12px;
+            color: #6e6e73;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .preset-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .preset-card:hover {
+            border-color: #0a66c2;
+            background: #f0f4f8;
+        }
+        .preset-card.active {
+            border-color: #0a66c2;
+            background: #e8f0fe;
+        }
+        .preset-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1d1d1f;
+        }
+        .preset-card p {
+            font-size: 12px;
+            color: #6e6e73;
+            line-height: 1.4;
+        }
+        .button {
+            background: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .button:hover {
+            background: #004182;
+        }
+        .button:active {
+            transform: scale(0.98);
+        }
+        .button-secondary {
+            background: #f8f9fa;
+            color: #1d1d1f;
+            border: 1px solid #d2d2d7;
+        }
+        .button-secondary:hover {
+            background: #e8e8ed;
+        }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .tone-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .tone-tag {
+            padding: 6px 12px;
+            border: 1px solid #d2d2d7;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fff;
+        }
+        .tone-tag:hover {
+            border-color: #0a66c2;
+            color: #0a66c2;
+        }
+        .tone-tag.active {
+            background: #0a66c2;
+            color: white;
+            border-color: #0a66c2;
+        }
+        .feature-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .feature-toggle label {
+            margin: 0;
+            flex: 1;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #0a66c2;
+        }
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 24px 0;
+        }
+        .save-indicator {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0a66c2;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        .save-indicator.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Smart Social Settings</h1>
+            <p>Configure your AI assistant for LinkedIn</p>
+        </div>
+
+        <!-- Account & API -->
+        <div class="card">
+            <h2>
+                <span class="card-icon">🔑</span>
+                Account & API
+            </h2>
+            <div class="form-group">
+                <label for="apiKey">OpenAI API Key</label>
+                <input type="password" id="apiKey" placeholder="sk-...">
+                <small>Your API key is stored securely and never shared. Get your key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI</a>.</small>
+            </div>
+            <button class="button" id="saveApiKey">Save API Key</button>
+            <span id="apiStatus"></span>
+        </div>
+
+        <!-- Models & Capabilities -->
+        <div class="card">
+            <h2>
+                <span class="card-icon">🤖</span>
+                Models & Capabilities
+            </h2>
+            <div class="form-group">
+                <label for="model">AI Model</label>
+                <select id="model">
+                    <option value="gpt-5.1">gpt-5.1 (Recommended)</option>
+                    <option value="gpt-5">gpt-5</option>
+                    <option value="gpt-5-mini">gpt-5-mini</option>
+                    <option value="gpt-5-nano">gpt-5-nano</option>
+                    <option value="gpt-4.1-nano">gpt-4.1-nano</option>
+                </select>
+                <small>gpt-5.1 is the default and recommended model for best quality.</small>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="useWebSearch">
+                <label for="useWebSearch">Enable Web Search</label>
+            </div>
+            <small style="margin-top: 8px; display: block;">Web search enhances responses with fresh, up-to-date information but may increase API costs.</small>
+            <div style="margin-top: 16px;">
+                <button class="button" id="saveModel">Save Model Settings</button>
+            </div>
+        </div>
+
+        <!-- Presets -->
+        <div class="card">
+            <h2>
+                <span class="card-icon">🎯</span>
+                Presets & Personas
+            </h2>
+            <p style="margin-bottom: 16px; color: #6e6e73; font-size: 14px;">Choose a preset that matches your style, or customize your own persona below.</p>
+            <div class="preset-grid" id="presetGrid">
+                <div class="preset-card" data-preset="thought-leader">
+                    <h3>Thought Leader</h3>
+                    <p>Deep dives, frameworks, educational content</p>
+                </div>
+                <div class="preset-card" data-preset="operator">
+                    <h3>Operator / Builder</h3>
+                    <p>Tactical, implementation-focused insights</p>
+                </div>
+                <div class="preset-card" data-preset="founder">
+                    <h3>Founder / Storyteller</h3>
+                    <p>Narrative-driven, personal stories and lessons</p>
+                </div>
+                <div class="preset-card" data-preset="networker">
+                    <h3>Networker</h3>
+                    <p>Supportive, thoughtful replies and check-ins</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Persona -->
+        <div class="card">
+            <h2>
+                <span class="card-icon">✏️</span>
+                Custom Persona
+            </h2>
+            <div class="form-group">
+                <label for="personaName">Persona Name</label>
+                <input type="text" id="personaName" placeholder="e.g., Tech Consultant">
+            </div>
+            <div class="form-group">
+                <label for="personaDescription">Description</label>
+                <textarea id="personaDescription" placeholder="Describe your persona in 2-3 sentences. What topics do you focus on? What's your communication style?"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="personaTopics">Typical Topics</label>
+                <input type="text" id="personaTopics" placeholder="e.g., AI, startups, product management">
+                <small>Comma-separated list of topics you typically discuss</small>
+            </div>
+            <button class="button" id="savePersona">Save Custom Persona</button>
+        </div>
+
+        <!-- Tone Controls -->
+        <div class="card">
+            <h2>
+                <span class="card-icon">🎨</span>
+                Tone & Style
+            </h2>
+            <div class="form-group">
+                <label>Comment Tone</label>
+                <div class="tone-controls" id="commentToneControls">
+                    <span class="tone-tag" data-tone="concise">Concise</span>
+                    <span class="tone-tag" data-tone="detailed">Detailed</span>
+                    <span class="tone-tag" data-tone="formal">Formal</span>
+                    <span class="tone-tag" data-tone="casual">Casual</span>
+                    <span class="tone-tag" data-tone="direct">Direct</span>
+                    <span class="tone-tag" data-tone="diplomatic">Diplomatic</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Post Tone</label>
+                <div class="tone-controls" id="postToneControls">
+                    <span class="tone-tag" data-tone="concise">Concise</span>
+                    <span class="tone-tag" data-tone="detailed">Detailed</span>
+                    <span class="tone-tag" data-tone="formal">Formal</span>
+                    <span class="tone-tag" data-tone="casual">Casual</span>
+                    <span class="tone-tag" data-tone="direct">Direct</span>
+                    <span class="tone-tag" data-tone="diplomatic">Diplomatic</span>
+                </div>
+            </div>
+            <button class="button" id="saveTone">Save Tone Settings</button>
+        </div>
+
+        <!-- Behavior -->
+        <div class="card">
+            <h2>
+                <span class="card-icon">⚙️</span>
+                Behavior
+            </h2>
+            <div class="feature-toggle">
+                <label for="enableComments">Enable AI for Comments</label>
+                <label class="switch">
+                    <input type="checkbox" id="enableComments" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="feature-toggle">
+                <label for="enablePosts">Enable AI for Posts</label>
+                <label class="switch">
+                    <input type="checkbox" id="enablePosts" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="feature-toggle">
+                <label for="enableQuickReplies">Auto-replace Quick Replies</label>
+                <label class="switch">
+                    <input type="checkbox" id="enableQuickReplies" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="feature-toggle">
+                <label for="autoGenerateComposer">Auto-generate when opening composer</label>
+                <label class="switch">
+                    <input type="checkbox" id="autoGenerateComposer">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <button class="button" id="saveBehavior">Save Behavior Settings</button>
+        </div>
+
+        <!-- Advanced Prompts -->
+        <div class="card">
+            <h2>
+                <span class="card-icon">🔧</span>
+                Advanced Prompts
+            </h2>
+            <div class="form-group">
+                <label for="systemPrompt">System Prompt (Comments)</label>
+                <textarea id="systemPrompt" placeholder="System prompt that defines how the AI should behave for comments"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="customPrompt">Custom Prompt (Comments)</label>
+                <textarea id="customPrompt" placeholder="Custom instructions for generating comments"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="postSystemPrompt">System Prompt (Posts)</label>
+                <textarea id="postSystemPrompt" placeholder="System prompt for generating posts"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="postPrompt">Custom Prompt (Posts)</label>
+                <textarea id="postPrompt" placeholder="Custom instructions for generating posts"></textarea>
+            </div>
+            <button class="button" id="savePrompts">Save Prompts</button>
+        </div>
+
+        <!-- Cloudflare Gateway -->
+        <div class="card" id="cloudflareCard">
+            <h2>
+                <span class="card-icon">☁️</span>
+                Cloudflare AI Gateway
+            </h2>
+            <div class="checkbox-group">
+                <input type="checkbox" id="useCloudflareGateway">
+                <label for="useCloudflareGateway">Route OpenAI requests via Cloudflare AI Gateway</label>
+            </div>
+            <div class="form-group" style="margin-top: 12px;">
+                <label for="cfAccountId">Cloudflare Account ID</label>
+                <input type="text" id="cfAccountId" placeholder="Account ID">
+            </div>
+            <div class="form-group">
+                <label for="cfGatewayId">Cloudflare Gateway Name</label>
+                <input type="text" id="cfGatewayId" placeholder="Gateway Name">
+            </div>
+            <small>Docs: <a href="https://developers.cloudflare.com/ai-gateway/usage/providers/openai/" target="_blank">Cloudflare AI Gateway for OpenAI</a></small>
+            <div style="margin-top: 16px;">
+                <button class="button" id="saveCloudflare">Save Gateway Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="save-indicator" id="saveIndicator">
+        <span>✓</span>
+        <span>Settings saved</span>
+    </div>
+
+    <script src="js/manage.js"></script>
+</body>
+</html>
+

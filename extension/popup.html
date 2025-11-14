@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Social Settings</title>
+    <style>
+        body {
+            width: 300px;
+            padding: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 16px;
+            background: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #004182;
+        }
+        .status {
+            font-size: 14px;
+            color: #666;
+        }
+        .status.success {
+            color: #057642;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Smart Social</h2>
+        <p style="font-size: 12px; color: #666; margin-bottom: 16px;">AI-powered LinkedIn assistant</p>
+        <button id="openSettings" style="width: 100%; margin-bottom: 8px;">⚙️ Open Settings</button>
+        <button id="openSidepanel" style="width: 100%; background: #057642;">📊 Open Activity</button>
+    </div>
+    <script src="js/popup.js"></script>
+</body>
+</html> 

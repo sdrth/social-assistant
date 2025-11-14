@@ -1,0 +1,48 @@
+PRIVACY POLICY - Smart Social for LinkedIn
+
+Last Updated: [Date]
+
+OVERVIEW
+Smart Social for LinkedIn ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and protect your information when you use our Chrome extension.
+
+INFORMATION WE COLLECT
+We collect the following information:
+
+• API Keys: Your OpenAI API key and optional Cloudflare Gateway credentials are stored locally in your browser's Chrome storage. We never transmit these keys to our servers.
+
+• Settings & Preferences: Your extension settings, including AI model preferences, tone settings, and persona configurations are stored locally in your browser.
+
+• LinkedIn Content: The extension accesses LinkedIn page content to generate AI suggestions. This content is processed locally and sent only to OpenAI's API (or Cloudflare Gateway if configured) for generating suggestions.
+
+HOW WE USE YOUR INFORMATION
+• To generate AI-powered comment and post suggestions based on LinkedIn content you're viewing
+• To store your preferences and settings for a personalized experience
+• To enable the extension's core functionality
+
+DATA STORAGE
+All data is stored locally in your browser using Chrome's storage API. We do not maintain any servers that store your personal information. Your API keys and settings remain on your device.
+
+THIRD-PARTY SERVICES
+We use the following third-party services:
+
+• OpenAI API: When you use the extension, your API key and the content you're viewing on LinkedIn are sent to OpenAI's API to generate suggestions. Please review OpenAI's Privacy Policy at https://openai.com/policies/privacy-policy
+
+• Cloudflare AI Gateway (Optional): If you enable Cloudflare Gateway, requests may be routed through Cloudflare's infrastructure. Please review Cloudflare's Privacy Policy at https://www.cloudflare.com/privacypolicy/
+
+DATA SECURITY
+We take security seriously. Your API keys are stored securely in Chrome's encrypted storage. We never transmit your API keys to any server except the third-party services (OpenAI/Cloudflare) that you explicitly configure.
+
+YOUR RIGHTS
+• You can view and modify your stored data through the extension's settings page
+• You can delete your data at any time by uninstalling the extension or clearing Chrome's extension storage
+• You are not required to provide any personal information to use the extension
+
+CHILDREN'S PRIVACY
+Our extension is not intended for users under the age of 13. We do not knowingly collect information from children under 13.
+
+CHANGES TO THIS POLICY
+We may update this Privacy Policy from time to time. The "Last Updated" date at the top of this page will reflect any changes.
+
+CONTACT US
+If you have questions about this Privacy Policy, please contact us through the extension's settings page or the repository where you obtained this extension.
+

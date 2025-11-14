@@ -1,0 +1,75 @@
+/* Custom styles for AI-generated suggestions */
+.comments-quick-comments__reply-button {
+    transition: background-color 0.2s ease;
+    min-height: 48px !important;
+    height: auto !important;
+    white-space: normal !important;
+    line-height: 1.4 !important;
+    padding: 8px 16px !important;
+}
+
+.comments-quick-comments__reply-button:hover {
+    background-color: #f3f6f8 !important;
+}
+
+/* Add a subtle indicator that these are AI-generated */
+.comments-quick-comments__reply-button::after {
+    content: '✨';
+    font-size: 10px;
+    margin-left: 4px;
+    opacity: 0.6;
+}
+
+/* Adjust the container to accommodate taller buttons */
+.comments-quick-comments__container {
+    min-height: 64px !important;
+}
+
+/* Make sure text is properly aligned */
+.comments-quick-comments__reply-button .artdeco-button__text {
+    text-align: left !important;
+    display: block !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+}
+
+/* Loading indicator styles */
+.loading-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #f3f6f8;
+    border-radius: 16px;
+    font-size: 14px;
+    color: #666;
+    animation: pulse 1.5s infinite;
+}
+
+.loading-suggestion::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid #0a66c2;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.6;
+    }
+} 
