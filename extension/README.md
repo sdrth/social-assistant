@@ -2,6 +2,8 @@
 
 A Chrome extension that provides a convenient sidebar for managing your social media activities and quick actions on LinkedIn.
 
+This is an independent open-source project and is **not affiliated with, sponsored, or endorsed by LinkedIn or Microsoft**.
+
 ## Features
 
 - Modern, clean sidebar interface that appears only on LinkedIn
@@ -27,6 +29,12 @@ A Chrome extension that provides a convenient sidebar for managing your social m
 5. Customize your profile and settings as needed
 
 Note: The sidebar is only available when you're on LinkedIn.com. On other websites, clicking the extension icon will show a message indicating that it only works on LinkedIn.
+
+## Disclaimer
+
+- **No automation of prohibited actions**: This extension assists with drafting content (comments and posts) but does not automate posting, following, messaging, or other actions that violate LinkedIn’s terms or policies.
+- **You remain responsible**: You are solely responsible for reviewing, editing, and deciding whether to use any AI-generated text, and for ensuring your use of the extension complies with LinkedIn’s Terms of Service and community guidelines.
+- **No liability for account actions**: The authors and contributors are not responsible or liable for any actions taken by LinkedIn (including warnings, restrictions, or account enforcement) that may result from how you choose to use this extension.
 
 ## Requirements
 
